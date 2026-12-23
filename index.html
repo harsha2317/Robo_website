@@ -1,44 +1,128 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>3 Feet Robo - Dashboard</title>
+<title>3 Feet Robo - Premium Dashboard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body { font-family: Arial; background: #0f172a; color: white; margin: 0; padding: 15px; }
-.header { text-align: center; background: #1e293b; padding: 20px; border-radius: 15px; }
-.header h1 { margin: 0; font-size: 28px; }
-.header p { color: #94a3b8; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
-.card { background: #1e293b; padding: 15px; border-radius: 12px; text-align: center; }
-.card h2 { margin: 0; font-size: 32px; color: #22c55e; }
-.card p { margin: 5px 0 0; color: #94a3b8; font-size: 13px; }
-.status { background: #14532d; border: 1px solid #22c55e; padding: 15px; border-radius: 12px; margin-top: 15px; text-align: center; }
-.incident { background: #1e293b; padding: 12px; border-radius: 10px; margin-top: 10px; display: flex; justify-content: space-between; }
-.red { color: #ef4444; font-weight: bold; }
-button { width: 100%; padding: 12px; margin-top: 15px; background: #2563eb; color: white; border: none; border-radius: 10px; font-size: 16px; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial; background: #050816; color: white; margin: 0; padding: 12px; }
+.header { text-align: center; background: linear-gradient(135deg, #1e1b4b, #0e7490); padding: 22px 12px; border-radius: 18px; border: 1px solid #22d3ee; }
+.robo-face { font-size: 70px; animation: blink 3s infinite; }
+@keyframes blink { 0%,95% { transform: scaleY(1);} 96% { transform: scaleY(0.1);} 100% { transform: scaleY(1);} }
+.header h1 { margin: 5px 0; font-size: 30px; }
+.header p { color: #cbd5e1; margin: 3px; font-size: 13px; }
+.live-box { background: #052e16; border: 1px solid #22c55e; padding: 14px; border-radius: 14px; margin-top: 12px; text-align: center; }
+.live-box h2 { margin: 0; font-size: 38px; color: #4ade80; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.card { background: #111827; padding: 14px; border-radius: 14px; text-align: center; border: 1px solid #1f2937; }
+.card h2 { margin: 0; font-size: 26px; color: #22d3ee; }
+.card p { margin: 4px 0 0; color: #9ca3af; font-size: 12px; }
+.section { background: #111827; border-radius: 14px; padding: 14px; margin-top: 12px; }
+.section h3 { margin: 0 0 10px; }
+.incident { background: #1f2937; padding: 10px; border-radius: 10px; margin-top: 8px; display: flex; justify-content: space-between; font-size: 13px; }
+.red { color: #f87171; font-weight: bold; }
+.student { display: flex; justify-content: space-between; padding: 8px 5px; border-bottom: 1px solid #1f2937; font-size: 13px; }
+.student span:last-child { color: #4ade80; }
+button { width: 100%; padding: 13px; margin-top: 12px; background: #06b6d4; color: #000; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; }
+.tabs { display: flex; gap: 8px; margin-top: 12px; }
+.tab { flex: 1; padding: 10px; text-align: center; background: #1f2937; border-radius: 10px; font-size: 14px; cursor: pointer; }
+.tab.active { background: #06b6d4; color: black; font-weight: bold; }
+.hidden { display: none; }
 </style>
 </head>
 <body>
+
 <div class="header">
-  <h1>🤖 3 Feet Robo</h1>
+  <div class="robo-face">🤖</div>
+  <h1>3 Feet Robo</h1>
   <p>Classroom Monitor - CSE 3rd Year</p>
-  <p>Height: 3 Feet | Device: Raspberry Pi 5</p>
+  <p>Height: 3 Feet | Raspberry Pi 5 | FaceNet</p>
+  <p>Made by Harsha</p>
 </div>
+
+<div class="live-box">
+  <div>🟢 LIVE - Robo Monitoring</div>
+  <h2><span id="noise">48</span> dB</h2>
+  <div id="statusText">Status: IDLE - Classroom is Quiet</div>
+  <div style="font-size:12px; color:#9ca3af; margin-top:4px;">Threshold: 65 dB | Updated: <span id="time">Just Now</span></div>
+</div>
+
 <div class="cards">
   <div class="card"><h2>40</h2><p>Total Students</p></div>
-  <div class="card"><h2>65 dB</h2><p>Noise Threshold</p></div>
+  <div class="card"><h2>65 dB</h2><p>Threshold</p></div>
   <div class="card"><h2>3</h2><p>Today Incidents</p></div>
   <div class="card"><h2>98%</h2><p>Face Accuracy</p></div>
 </div>
-<div class="status">
-  🟢 Robo Status: IDLE - Classroom is Quiet
-  <br><small>Live Noise: 48 dB | Monitoring...</small>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('incidents', this)">📸 Incidents</div>
+  <div class="tab" onclick="showTab('students', this)">👥 Students (40)</div>
+  <div class="tab" onclick="showTab('about', this)">ℹ️ About Robo</div>
 </div>
-<h3>📸 Recent Incidents</h3>
-<div class="incident"><span>23KT1A4916_Harsha - Noise</span><span class="red">78 dB</span></div>
-<div class="incident"><span>23KT1A4917_Ramu - Talking</span><span class="red">72 dB</span></div>
-<div class="incident"><span>Unknown - Loud Noise</span><span class="red">81 dB</span></div>
-<button onclick="alert('Robo is Monitoring...')">🔄 Refresh Status</button>
-<p style="text-align:center; color:#64748b; font-size:12px; margin-top:15px;">Made by Harsha | 3 Feet Robo Project</p>
+
+<div id="incidents" class="section">
+  <h3>📸 Recent Incidents</h3>
+  <div class="incident"><span>23KT1A4916_Harsha - Noise</span><span class="red">78 dB</span></div>
+  <div class="incident"><span>23KT1A4917_Ramu - Talking</span><span class="red">72 dB</span></div>
+  <div class="incident"><span>Unknown - Loud Noise</span><span class="red">81 dB</span></div>
+</div>
+
+<div id="students" class="section hidden">
+  <h3>👥 40 Students List</h3>
+  <div id="studentList"></div>
+</div>
+
+<div id="about" class="section hidden">
+  <h3>ℹ️ About Robo</h3>
+  <p style="font-size:13px; line-height:1.6; color:#cbd5e1;">
+  <b>Height:</b> 3 Feet<br>
+  <b>Brain:</b> Raspberry Pi 5 (8GB)<br>
+  <b>Face Recognition:</b> FaceNet - 512 Embeddings<br>
+  <b>Noise Sensor:</b> USB Mic - Threshold 65 dB<br>
+  <b>Power:</b> Direct Charging + Power Bank<br>
+  <b>Features:</b> Idle Mode, Noise Detect, Face Detect, Auto Warning<br>
+  <b>Team:</b> Harsha - CSE 3rd Year
+  </p>
+</div>
+
+<button onclick="refreshData()">🔄 Refresh Live Data</button>
+<p style="text-align:center; color:#64748b; font-size:12px;">Made by Harsha | 3 Feet Robo Project | Vercel Live</p>
+
+<script>
+const students = [];
+for(let i=1; i<=40; i++){
+  let roll = "23KT1A49" + String(10+i).padStart(2,'0');
+  students.push({roll: roll, name: "Student "+i});
+}
+students[0].name = "Harsha";
+students[1].name = "Ramu";
+let html = "";
+students.forEach(s => {
+  html += `<div class="student"><span>${s.roll} - ${s.name}</span><span>● Present</span></div>`;
+});
+document.getElementById("studentList").innerHTML = html;
+function refreshData(){
+  let noise = Math.floor(Math.random()*35) + 42;
+  document.getElementById("noise").innerText = noise;
+  document.getElementById("time").innerText = new Date().toLocaleTimeString();
+  let status = document.getElementById("statusText");
+  if(noise > 65){
+    status.innerText = "Status: 🚨 NOISE DETECTED - Please Maintain Silence";
+    status.style.color = "#f87171";
+  } else {
+    status.innerText = "Status: IDLE - Classroom is Quiet";
+    status.style.color = "#4ade80";
+  }
+}
+function showTab(id, el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('incidents').classList.add('hidden');
+  document.getElementById('students').classList.add('hidden');
+  document.getElementById('about').classList.add('hidden');
+  document.getElementById(id).classList.remove('hidden');
+}
+setInterval(refreshData, 3000);
+</script>
 </body>
 </html>
