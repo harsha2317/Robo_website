@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>3 Feet Robo - Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: Arial; background: #0f172a; color: white; margin: 0; padding: 15px; }
+.header { text-align: center; background: #1e293b; padding: 20px; border-radius: 15px; }
+.header h1 { margin: 0; font-size: 28px; }
+.header p { color: #94a3b8; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px; }
+.card { background: #1e293b; padding: 15px; border-radius: 12px; text-align: center; }
+.card h2 { margin: 0; font-size: 32px; color: #22c55e; }
+.card p { margin: 5px 0 0; color: #94a3b8; font-size: 13px; }
+.status { background: #14532d; border: 1px solid #22c55e; padding: 15px; border-radius: 12px; margin-top: 15px; text-align: center; }
+.incident { background: #1e293b; padding: 12px; border-radius: 10px; margin-top: 10px; display: flex; justify-content: space-between; }
+.red { color: #ef4444; font-weight: bold; }
+button { width: 100%; padding: 12px; margin-top: 15px; background: #2563eb; color: white; border: none; border-radius: 10px; font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🤖 3 Feet Robo</h1>
+  <p>Classroom Monitor - CSE 3rd Year</p>
+  <p>Height: 3 Feet | Device: Raspberry Pi 5</p>
+</div>
+<div class="cards">
+  <div class="card"><h2>40</h2><p>Total Students</p></div>
+  <div class="card"><h2>65 dB</h2><p>Noise Threshold</p></div>
+  <div class="card"><h2>3</h2><p>Today Incidents</p></div>
+  <div class="card"><h2>98%</h2><p>Face Accuracy</p></div>
+</div>
+<div class="status">
+  🟢 Robo Status: IDLE - Classroom is Quiet
+  <br><small>Live Noise: 48 dB | Monitoring...</small>
+</div>
+<h3>📸 Recent Incidents</h3>
+<div class="incident"><span>23KT1A4916_Harsha - Noise</span><span class="red">78 dB</span></div>
+<div class="incident"><span>23KT1A4917_Ramu - Talking</span><span class="red">72 dB</span></div>
+<div class="incident"><span>Unknown - Loud Noise</span><span class="red">81 dB</span></div>
+<button onclick="alert('Robo is Monitoring...')">🔄 Refresh Status</button>
+<p style="text-align:center; color:#64748b; font-size:12px; margin-top:15px;">Made by Harsha | 3 Feet Robo Project</p>
+</body>
+</html>
